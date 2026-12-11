@@ -12,6 +12,8 @@ import TermsConditions from "./pages/TermsConditions.jsx";
 import SSLPolicy from "./pages/SSLPolicy.jsx";
 import RefundPolicy from "./pages/RefundPolicy.jsx";
 import PromotionPolicy from "./pages/PromotionPolicy.jsx";
+import AMLPolicy from "./pages/AMLPolicy.jsx";
+import RecordsRetentionPolicy from "./pages/RecordsRetentionPolicy.jsx";
 import ProtectedRoute from "./routes/ProtectedRoute.jsx";
 import { useAuth } from "./context/AuthContext.jsx";
 
@@ -142,6 +144,8 @@ export default function App() {
         <Route path="/ssl-policy" element={<SSLPolicy />} />
         <Route path="/refund-cancellation-policy" element={<RefundPolicy />} />
         <Route path="/promotion-policy" element={<PromotionPolicy />} />
+        <Route path="/aml-policy" element={<AMLPolicy />} />
+        <Route path="/records-retention-policy" element={<RecordsRetentionPolicy />} />
       </Routes>
     </>
   );

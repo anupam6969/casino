@@ -1,0 +1,23 @@
+.policy-document {
+  @apply mx-auto max-w-[74ch] break-words text-base leading-7 text-cream/80;
+}
+
+.policy-document section {
+  @apply mt-9 space-y-3;
+}
+
+.policy-document h2 {
+  @apply font-heading text-xl font-bold text-gold-200;
+}
+
+.policy-document h3 {
+  @apply pt-3 font-heading text-lg font-semibold text-white;
+}
+
+.policy-document ul {
+  @apply list-disc space-y-2 pl-6 marker:text-gold-200;
+}
+
+.policy-document a {
+  @apply text-gold-200 underline underline-offset-4 hover:text-white;
+}

@@ -58,7 +58,8 @@ const linkGroups = [
         label: "Refund & Cancellation",
         to: "/refund-cancellation-policy",
       },
-      // { label: "AML/CTF Policy", to: "/aml-ctf-policy" },
+      { label: "AML, CFT and Sanctions Policy", to: "/aml-policy" },
+      { label: "Records Retention Policy", to: "/records-retention-policy" },
     ],
   },
 ];

@@ -401,9 +401,6 @@ export default function AuthPage() {
             Create one now
           </Link>
         </p>
-        <button type="button" className="text-sm font-semibold text-blue-400 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-500/70">
-          Reset password
-        </button>
       </div>
     </AuthShell>
   );
