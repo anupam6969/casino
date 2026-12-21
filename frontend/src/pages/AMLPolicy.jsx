@@ -79,7 +79,7 @@ export default function AMLPolicy() {
         <h2>7. Geographic Eligibility and Platform Access</h2>
         <p>Management maintains the approved jurisdiction matrix, based on applicable law and counsel’s guidance. The matrix identifies permitted, restricted, and conditional locations and any product limits. Verify customer residence where required and check physical location at the checkpoints below.</p>
         <p>Record the current jurisdiction rules, the legal source and its date, and the version used for each location decision.</p>
-        <p><strong>Physical location checkpoints.</strong> Check physical location before login, before purchase, before sweepstakes play, and again before processing a prize payout. Block the attempted action if the location is restricted or cannot be verified. The player may retry. Allow the action only after a fresh check confirms an eligible physical location.</p>
+        <p><strong>Physical location checkpoints.</strong> Golden Sweep requires a physical location check at registration, at login, before each purchase, before gameplay, and when a player requests prize redemption. A fresh check is required before payout. If the location is restricted or cannot be verified, access to Golden Sweep services is blocked. Players can retry once a fresh check confirms an eligible location.</p>
         <ul>
           <li>Investigate repeated attempts from restricted locations and location, device, or payment inconsistencies when the available information indicates a problem.</li>
           <li>Support and technical staff must enforce the fresh location check before releasing any blocked action. Record the checkpoint, check outcome, applicable rule version and disposition.</li>

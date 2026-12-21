@@ -53,7 +53,7 @@ const sections = [
   {
     title: "2. SPONSOR AND SCOPE",
     blocks: [
-      p("The Sponsor is:"),
+      p("Sponsor and operating address"),
       p(ADDRESS),
       kv("Customer Support:", EMAIL),
       p(`These Official Rules govern Sweepstakes participation and Prize redemption through ${SITE}.`),
@@ -109,7 +109,8 @@ const sections = [
       ),
       p("A Participant physically located in a Restricted Jurisdiction may not participate in Golden Sweep Services."),
       p("Participants may not use a VPN, proxy, GPS-spoofing technology, remote-access software, false location information, or another method intended to disguise, manipulate, or circumvent physical-location restrictions."),
-      p("Golden Sweep may conduct location verification at appropriate points before or during Account access, gameplay, transactions, Sweepstakes participation, or Prize redemption."),
+      p("Golden Sweep requires a physical location check at registration, at login, before each purchase, before gameplay, and when a player requests prize redemption. A fresh check is required before payout."),
+      p("If the location is restricted or cannot be verified, access to Golden Sweep services is blocked. Players can retry once a fresh check confirms an eligible location."),
     ],
   },
   {
@@ -312,8 +313,8 @@ const sections = [
   {
     title: "17. MINIMUM REDEMPTION",
     blocks: [
-      p("The minimum Prize-redemption request is:"),
-      hl("50 RC."),
+      p("For prize redemption, 1 eligible RC equals $1 USD."),
+      hl("Minimum redemption: 50 RC ($50 USD)."),
       p("A Participant must have at least 50 eligible RC available at the time the request is submitted."),
     ],
   },
@@ -336,15 +337,15 @@ const sections = [
     title: "19. PLAYER-TIER CRITERIA AND LIMIT INCREASES",
     blocks: [
       p("Player Tier status is determined through Golden Sweep's applicable player-level program based on objective Account and activity criteria established for the applicable tier."),
-      p("For purposes of redemption-limit increases above $7,500, an increase is not guaranteed."),
+      p("Redemption limit increases are independent of purchase history. No purchase is required to qualify. An increase above $7,500 is not guaranteed."),
       p("A Participant requesting or being considered for an increase above $7,500 must, at minimum:"),
       ol(
         "maintain an active Account in good standing;",
-        "demonstrate a consistent legitimate purchase and gameplay history;",
+        "verify their identity and demonstrate a history of legitimate gameplay;",
         "have no history of material violations, promotion abuse, payment abuse, fraudulent activity, or other disqualifying misconduct; and",
         "satisfy applicable identity, security, fraud, payment, and compliance reviews."
       ),
-      p("Any increase above $7,500 requires documented review and approval by an authorized representative of Gameverse LLC."),
+      p("Any increase above $7,500 requires documented review and approval by Gameverse LLC management."),
       p("An increased limit does not create a permanent entitlement to that limit."),
       p("Any approved increase remains subject to continuing eligibility and applicable compliance requirements."),
     ],

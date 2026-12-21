@@ -1,9 +1,11 @@
 const express = require("express");
 const casinoGamesController = require("../controllers/casinoGamesController");
 const authMiddleware = require("../middleware/authMiddleware");
+const { enabled, limitLocation, requireLocation } = require("../middleware/location");
 const { demoLaunchRateLimiter } = require("../middleware/rateLimiter");
 
 const router = express.Router();
+router.get("/location/config", (req, res) => res.set("Cache-Control", "no-store").json({ required: enabled() }));
 
 /**
  * GET /api/games
@@ -29,7 +31,7 @@ router.get("/games/:slug", casinoGamesController.getGame);
  * Body: { game, currency, returnUrl?, depositUrl? }
  * Returns: { gameUrl, sessionId }
  */
-router.post("/casino-games/launch", authMiddleware, casinoGamesController.launchGame);
+router.post("/casino-games/launch", authMiddleware, limitLocation, requireLocation("game"), casinoGamesController.launchGame);
 
 /**
  * POST /api/casino-games/launch/demo
@@ -37,6 +39,6 @@ router.post("/casino-games/launch", authMiddleware, casinoGamesController.launch
  * Body: { game, returnUrl? }
  * Returns: { gameUrl, sessionId }
  */
-router.post("/casino-games/launch/demo", demoLaunchRateLimiter, casinoGamesController.launchDemo);
+router.post("/casino-games/launch/demo", demoLaunchRateLimiter, limitLocation, requireLocation("demo"), casinoGamesController.launchDemo);
 
 module.exports = router;

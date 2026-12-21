@@ -12,6 +12,10 @@
     "prisma:migrate": "prisma migrate dev --name init",
     "prisma:studio": "prisma studio",
     "test": "jest --runInBand --forceExit",
+    "test:redemptions": "node tests/redemptions.test.cjs",
+    "test:webhook": "node tests/evsWebhook.test.cjs",
+    "test:location": "node tests/assureLocate.test.cjs",
+    "test:screening": "node tests/screening.test.cjs",
     "test:watch": "jest --runInBand --watch"
   },
   "dependencies": {

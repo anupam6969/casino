@@ -68,7 +68,7 @@ const contactInfo = {
   address: {
     line1: "Gameverse LLC",
     line2: "16192 Coastal Highway",
-    line3: "Lewes DE 19958",
+    line3: "Lewes, Delaware 19958, United States",
   },
   phone: "+1 (972) 535-9119",
 };
@@ -210,9 +210,9 @@ export default function Footer() {
           </div>
 
           <p className="mt-6 max-w-md text-sm leading-7 text-gray-400">
-            Wallet-first free coin play with ad and bonus-based rewards,
-            clear transfers, mobile access, official support, and no cash
-            redemption.
+            Play for free. No purchase is necessary to enter or win.
+            Eligible players can redeem qualifying Redeemable Credits (RC) for prizes
+            under the Official Sweepstakes Rules.
           </p>
 
           {/* Social links */}
@@ -268,6 +268,7 @@ export default function Footer() {
               <li className="flex items-start gap-1.5 text-gray-400">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>
+                  <strong>Operating address</strong><br />
                   {contactInfo.address.line1}
                   <br />
                   {contactInfo.address.line2}

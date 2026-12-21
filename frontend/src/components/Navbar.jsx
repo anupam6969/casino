@@ -78,6 +78,10 @@ function LoggedInMenu() {
           <div className="border-b border-white/10 px-4 py-3 sm:hidden">
             <p className="truncate text-sm font-bold">{username}</p>
           </div>
+          <Link to="/redemptions" onClick={() => setOpen(false)}
+            className="flex min-h-11 items-center border-b border-white/10 px-4 text-sm font-semibold text-gray-300 hover:bg-white/[0.06] hover:text-white">
+            Redemptions
+          </Link>
           <button
             type="button"
             onClick={handleLogout}

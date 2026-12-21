@@ -8,8 +8,22 @@ datasource db {
   provider = "postgresql"
 }
 
+model LocationCheck {
+  id            String   @id @default(uuid())
+  userId        String?
+  checkpoint    String
+  decision      String
+  jurisdiction  String?
+  transactionId String?
+  ruleVersion   String
+  createdAt     DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
 model User {
   id             String        @id @default(uuid())
+  role           UserRole      @default(PLAYER)
   name           String?
   phone          String?       @unique
   username       String        @unique
@@ -30,6 +44,86 @@ model User {
   lastLoginAt    DateTime?
   transactions   Transaction[]
   walletCalls    WalletCall[]
+  identityVerifications IdentityVerification[]
+  redemptionRequests RedemptionRequest[]
+}
+
+enum UserRole {
+  PLAYER
+  STAFF
+  ADMIN
+}
+
+enum RedemptionStatus {
+  PENDING_VERIFICATION
+  ELIGIBILITY_CHECK
+  STAFF_REVIEW
+  APPROVED
+  REJECTED
+  BLOCKED
+  PAID
+}
+
+model RedemptionRequest {
+  id                          String            @id @default(uuid())
+  userId                      String
+  amount                      Decimal           @db.Decimal(20, 8)
+  idempotencyKey              String
+  status                      RedemptionStatus
+  verificationOutcomeSnapshot String
+  verificationId              String?
+  verification                IdentityVerification? @relation(fields: [verificationId], references: [id], onDelete: Restrict)
+  blockReason                 String?
+  createdAt                   DateTime          @default(now())
+  updatedAt                   DateTime          @updatedAt
+  reviewedBy                  String?
+  reviewedAt                  DateTime?
+  reviewNote                  String?
+  user                        User              @relation(fields: [userId], references: [id])
+  auditEvents                 RedemptionAudit[]
+
+  @@unique([userId, idempotencyKey])
+  @@index([verificationId, status])
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model RedemptionAudit {
+  id           String            @id @default(uuid())
+  redemptionId String
+  actorUserId  String
+  fromStatus   RedemptionStatus?
+  toStatus     RedemptionStatus
+  createdAt    DateTime          @default(now())
+  redemption   RedemptionRequest @relation(fields: [redemptionId], references: [id], onDelete: Restrict)
+
+  @@index([redemptionId, createdAt])
+}
+
+model IdentityVerification {
+  watchStatus String?
+  pepStatus String?
+  redemptions RedemptionRequest[]
+  adjustments VerificationAdjustment[]
+  id            String   @id @default(uuid())
+  userId        String
+  outcome       String   @default("pending")
+  transactionId String?
+  createdAt     DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+}
+
+model VerificationAdjustment {
+  verificationId String
+  adjustedAt DateTime @db.Timestamptz(3)
+  previousOutcome String
+  outcome String
+  receivedAt DateTime @default(now())
+  verification IdentityVerification @relation(fields: [verificationId], references: [id], onDelete: Restrict)
+
+  @@id([verificationId, adjustedAt])
 }
 
 model Transaction {

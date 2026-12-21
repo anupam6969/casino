@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { AlertCircle, Check, ChevronDown, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { api } from "../api/apiClient.js";
+import { currentLocation } from "../api/location.js";
 import Navbar from "../components/Navbar.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 
@@ -27,19 +28,48 @@ function Divider({ children }) {
 }
 
 function GoogleButton() {
-  function handleGoogleAuth() {
-    window.location.assign(api.getUri({ url: "/auth/google", params: { origin: window.location.origin } }));
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  async function handleGoogleAuth() {
+    setBusy(true);
+    setError("");
+    try {
+      const position = await currentLocation();
+      if (!position) {
+        window.location.assign(api.getUri({ url: "/auth/google", params: { origin: window.location.origin } }));
+        return;
+      }
+      // Top-level POST lets the API set its OAuth cookie without putting coordinates in URLs.
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = api.getUri({ url: "/auth/google" });
+      for (const [name, value] of Object.entries(position)) {
+        const input = document.createElement("input");
+        Object.assign(input, { type: "hidden", name, value });
+        form.append(input);
+      }
+      document.body.append(form);
+      form.submit();
+      form.remove();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
-    <button
+    <>
+    <button disabled={busy}
       type="button"
       onClick={handleGoogleAuth}
       className="flex w-full items-center justify-center gap-3 rounded-lg bg-white py-3.5 font-semibold text-black transition hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500/70 focus:ring-offset-2 focus:ring-offset-slate-900"
     >
       <GoogleIcon />
-      Continue with Google
+      {busy ? "Checking location…" : "Continue with Google"}
     </button>
+    {error && <p role="alert" className="mt-2 text-sm text-red-300">{error}</p>}
+    </>
   );
 }
 
@@ -178,7 +208,8 @@ export default function AuthPage() {
   useEffect(() => {
     const routeMode = location.pathname === "/sign-up" || modeParam === "signup" ? "signup" : "signin";
     setMode(routeMode);
-    setErrors(authError === "google_auth_failed" ? { general: "Google sign-in failed. Please try again." } : {});
+    setErrors(authError === "location_required" ? { general: "Location verification failed. Allow location access and retry on an eligible IPv4 network." }
+      : authError === "google_auth_failed" ? { general: "Google sign-in failed. Please try again." } : {});
   }, [authError, location.pathname, modeParam]);
 
   function changeMode(nextMode) {
@@ -237,21 +268,23 @@ export default function AuthPage() {
     setErrors({});
     setSubmitting(true);
     try {
+      const position = await currentLocation();
       if (isSignup) {
         await signup({
+          location: position,
           username: form.username,
           email: form.email,
           password: form.password,
         });
       } else {
-        await signin({ identifier: form.identifier, password: form.password });
+        await signin({ identifier: form.identifier, password: form.password, location: position });
       }
       navigate("/", { replace: true });
     } catch (err) {
       if (err?.fields) {
         setErrors(err.fields);
       } else {
-        setErrors({ general: err?.error || "Something went wrong. Please try again." });
+        setErrors({ general: err?.error || err?.message || "Something went wrong. Please try again." });
       }
     } finally {
       setSubmitting(false);

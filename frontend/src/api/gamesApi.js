@@ -1,4 +1,5 @@
 import { apiFetch } from "./apiClient.js";
+import { currentLocation } from "./location.js";
 
 /**
  * Fetches paginated list of games from the backend.
@@ -58,7 +59,7 @@ export async function launchGame({ game, currency, returnUrl, depositUrl, mobile
   const response = await apiFetch("/casino-games/launch", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ game, currency, returnUrl, depositUrl, mobile, language, country }),
+    body: JSON.stringify({ game, currency, returnUrl, depositUrl, mobile, language, country, location: await currentLocation() }),
   });
   const data = await response.json();
 
@@ -82,7 +83,7 @@ export async function launchDemo({ game, returnUrl, mobile, language }) {
   const response = await apiFetch("/casino-games/launch/demo", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ game, returnUrl, mobile, language }),
+    body: JSON.stringify({ game, returnUrl, mobile, language, location: await currentLocation() }),
   });
   const data = await response.json();
 

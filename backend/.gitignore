@@ -23,4 +23,8 @@ Thumbs.db
 
 .claude/
 scripts/
-tests/
+tests/*
+!tests/redemptions.test.cjs
+!tests/evsWebhook.test.cjs
+!tests/assureLocate.test.cjs
+!tests/screening.test.cjs

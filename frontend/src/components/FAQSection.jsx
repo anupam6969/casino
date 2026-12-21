@@ -54,8 +54,8 @@ const faqGroups = [
     title: "REDEMPTION QUESTIONS",
     items: [
       {
-        question: "What is the minimum withdrawal amount?",
-        answer: "Redemption eligibility depends on the posted Redemption Rules, account verification, balance source, and applicable limits shown for your account.",
+        question: "What is the minimum redemption amount?",
+        answer: "The minimum is 50 eligible RC ($50 USD). Each eligible Redeemable Credit (RC) equals $1 USD for prize redemption. Verification and tier limits apply.",
       },
       {
         question: "How long does review take?",
@@ -63,7 +63,7 @@ const faqGroups = [
       },
       {
         question: "Is KYC required?",
-        answer: "Yes. Identity, age, location, account ownership, payment ownership, and eligibility checks may be required before redemption approval.",
+        answer: "Yes. Identity and location verification are required. Additional age, account ownership, payment ownership and eligibility checks may apply.",
       },
       {
         question: "Why can a request be declined?",

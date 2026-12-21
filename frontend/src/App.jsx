@@ -2,6 +2,8 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import AuthPage from "./pages/AuthPage.jsx";
 import Lobby from "./pages/Lobby.jsx";
+import IdentityVerification from "./pages/IdentityVerification.jsx";
+import Redemptions from "./pages/Redemptions.jsx";
 import AboutUs from "./pages/About.jsx";
 import LandingPage from "./pages/LandingPage.jsx";
 import PrivacyPolicy from "./pages/PrivacyNoticePage.jsx";
@@ -132,6 +134,8 @@ export default function App() {
           }
         />
         <Route element={<ProtectedRoute />}>
+          <Route path="/verify-identity" element={<IdentityVerification />} />
+          <Route path="/redemptions" element={<Redemptions />} />
         </Route>
         <Route path="/lobby" element={<Lobby />} />
         <Route path="/dashboard" element={<Navigate to="/lobby" replace />} />

@@ -93,7 +93,7 @@ const sections = [
       p("A person physically located in a Restricted Jurisdiction may not access or use Golden Sweep or participate in the Services."),
       p("Golden Sweep may also restrict access from any other jurisdiction where the Services are prohibited, restricted, or determined by Golden Sweep to present legal, regulatory, compliance, fraud, payment, or operational concerns."),
       p("Users may not circumvent geographic restrictions through a VPN, proxy server, location-spoofing technology, GPS manipulation, remote-access software, false location information, or any other method intended to disguise or manipulate physical location."),
-      p("Golden Sweep may require location verification before or during access, gameplay, transactions, Sweepstakes participation, or Prize redemption."),
+      p("Physical location verification is required as described in Section 9."),
     ],
   },
   {
@@ -143,9 +143,9 @@ const sections = [
   {
     title: "9. GEOLOCATION AND LOCATION VERIFICATION",
     blocks: [
-      p("Golden Sweep may use geolocation and related technical controls to determine whether a User is physically located in an eligible jurisdiction."),
-      p("Location verification may occur at Account access, purchase, gameplay, Sweepstakes participation, redemption, or other appropriate points."),
-      p("Attempts to manipulate or conceal location are prohibited. Golden Sweep may deny or restrict access where location cannot be reliably verified."),
+      p("Golden Sweep requires a physical location check at registration, at login, before each purchase, before gameplay, and when a player requests prize redemption. A fresh check is required before payout."),
+      p("If the location is restricted or cannot be verified, access to Golden Sweep services is blocked. Players can retry once a fresh check confirms an eligible location."),
+      p("Attempts to manipulate or conceal location are prohibited."),
     ],
   },
   {
@@ -175,7 +175,7 @@ const sections = [
       p("No purchase is necessary to obtain eligible Sweepstakes participation opportunities. The detailed rules governing Sweepstakes Coins are contained in the Official Sweepstakes Rules."),
       h("10.3 Redeemable Credits (RC)"),
       p("Redeemable Credits are a separately recorded balance that may result from qualifying winning outcomes from eligible Sweepstakes Coin gameplay after applicable requirements have been satisfied."),
-      p("RC are separate from GC and SC. Only eligible RC may be submitted for Prize redemption, subject to verification, redemption limits, and the requirements contained in the Official Sweepstakes Rules."),
+      p("RC are separate from GC and SC. Only eligible RC may be redeemed under the Official Sweepstakes Rules. For prize redemption, 1 eligible RC equals $1 USD. The minimum redemption is 50 RC ($50 USD)."),
       p("Neither GC nor SC themselves are redeemable for Prizes."),
     ],
   },
@@ -295,7 +295,7 @@ const sections = [
         "Prize delivery.",
         "Applicable tax requirements."
       ),
-      p("Golden Sweep may require verification before approving or processing a Prize redemption."),
+      p("Golden Sweep requires identity and location verification before approving or processing a prize redemption."),
     ],
   },
   {

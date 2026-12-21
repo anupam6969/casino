@@ -271,7 +271,7 @@ const sections = [
     title: "20. PRIZE REDEMPTION",
     blocks: [
       p("Where eligible Sweepstakes gameplay produces RC, Prize redemption is subject to applicable redemption requirements."),
-      kv("General minimum redemption amount:", "50 RC"),
+      p("For prize redemption, 1 eligible RC equals $1 USD. The minimum redemption is 50 RC ($50 USD)."),
       p("Applicable maximum redemption limits are based on Player Tier:"),
       table(
         ["Player Tier", "Maximum Redemption"],
@@ -281,7 +281,7 @@ const sections = [
           ["Emerald", "$7,500"],
         ]
       ),
-      p("Any approved increase above $7,500 is not guaranteed and is subject to documented review and applicable eligibility, Account-standing, activity-history, compliance, security, and fraud criteria."),
+      p("Increases above $7,500 require verified identity, legitimate gameplay history, good account standing, fraud and compliance checks, and documented management approval. Purchase history does not affect eligibility for an increase."),
       p("Promotion-specific terms may not promise a redemption treatment inconsistent with the applicable redemption rules."),
     ],
   },

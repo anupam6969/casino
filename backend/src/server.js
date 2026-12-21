@@ -6,6 +6,8 @@ const passport = require("passport");
 const authRoutes = require("./routes/auth");
 const casinoGamesRoutes = require("./routes/casinoGames");
 const casinoGamesApiRoutes = require("./routes/casinoGamesApi");
+const identityRoutes = require("./routes/identity");
+const redemptionRoutes = require("./routes/redemptions");
 const authMiddleware = require("./middleware/authMiddleware");
 const { me } = require("./controllers/authController");
 const { syncGames } = require("./lib/syncGames");
@@ -32,6 +34,7 @@ configurePassport(passport);
 
 // SweepPark signature verification requires the raw body before JSON parsing.
 app.use("/casino-games", express.raw({ type: "application/json" }), casinoGamesRoutes);
+app.use("/api/webhooks/evs", require("./routes/evsWebhook"));
 app.use(express.json());
 app.use(cookieParser());
 app.use(passport.initialize());
@@ -41,6 +44,8 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/identity", identityRoutes);
+app.use("/api/redemptions", redemptionRoutes);
 app.use("/api", casinoGamesApiRoutes);
 app.get("/api/user/me", authMiddleware, me);
 
@@ -52,7 +57,9 @@ app.use((req, res) => {
 // Global error handler
 app.use((err, req, res, next) => {
   if (err.status === 403) return res.status(403).json({ error: "Forbidden." });
-  console.error(err);
+  // JSON parser errors can include the raw identity or location request.
+  if (err.type === "entity.parse.failed") return res.status(400).json({ error: "Invalid JSON." });
+  console.error("Request failed", err.status || 500);
   res.status(500).json({ error: "Internal server error." });
 });
 
